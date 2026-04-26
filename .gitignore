@@ -1,0 +1,71 @@
+# ── Environment & Secrets ─────────────────────────────────────────────────────
+.env
+*.env
+.env.*
+!.env.example
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.pyo
+
+# ── Virtual Environments ──────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+.virtualenv/
+
+# ── Logs & Runtime Data ───────────────────────────────────────────────────────
+logs/*.log
+*.log
+friday_memory.db
+*.db
+*.sqlite
+*.sqlite3
+
+# ── AI Model Weights (large files — download separately) ──────────────────────
+*.pt
+*.pth
+*.bin
+*.gguf
+*.safetensors
+models/
+
+# ── Audio / Temp Files ────────────────────────────────────────────────────────
+*.mp3
+*.wav
+*.ogg
+*.flac
+tmp/
+temp/
+
+# ── OS Files ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+.cursor/
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── Deployment ────────────────────────────────────────────────────────────────
+*.pid
+*.sock

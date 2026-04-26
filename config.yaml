@@ -1,0 +1,231 @@
+wake_word:
+  enabled: false
+  keyword: "hey_jarvis"
+  display_name: "Friday"
+  sensitivity: 0.35
+  session_idle_seconds: 600
+
+stt:
+  provider: "whisper"       # whisper | sarvam
+  model: "small.en"
+  device: "cpu"
+  language: "en"
+
+# ═══════════════════════════════════════════════════════
+#  LLM — ONLY ONE BLOCK ACTIVE AT A TIME
+# ═══════════════════════════════════════════════════════
+
+# ── ACTIVE: Groq (FREE — fastest) ──────────────────────
+llm:
+  provider: "groq"
+  model: "llama-3.1-8b-instant"
+  base_url: "https://api.groq.com/openai/v1"
+  temperature: 0.3
+  max_tokens: 512
+  context_turns: 6
+  # Interface: voice | text | both
+  interface: "voice"        # default — Ctrl+Shift+F toggles to text
+
+# ── Gemini ──────────────────────────────────────────────
+# llm:
+#   provider: "gemini"
+#   model: "gemini-2.0-flash"
+#   base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+#   temperature: 0.3
+#   max_tokens: 512
+#   context_turns: 6
+
+# ── Claude ──────────────────────────────────────────────
+# llm:
+#   provider: "claude"
+#   model: "claude-haiku-4-5-20251001"
+#   base_url: "https://api.anthropic.com/v1"
+#   temperature: 0.3
+#   max_tokens: 512
+#   context_turns: 6
+
+# ── DeepSeek (v3 / R1) — ADD ────────────────────────────
+# llm:
+#   provider: "deepseek"
+#   model: "deepseek-chat"
+#   base_url: "https://api.deepseek.com/v1"
+#   temperature: 0.3
+#   max_tokens: 512
+#   context_turns: 6
+
+# ── Mistral / Ollama ─────────────────────────────────────
+# llm:
+#   provider: "ollama"
+#   model: "mistral"
+#   base_url: "http://localhost:11434/v1/"
+#   temperature: 0.3
+#   max_tokens: 512
+#   context_turns: 6
+
+# ── GPT-4o (mini / full) — ADD ──────────────────────────
+# llm:
+#   provider: "openai"
+#   model: "gpt-4o-mini"
+#   base_url: null
+#   temperature: 0.3
+#   max_tokens: 512
+#   context_turns: 6
+
+# ── OpenRouter (free models) ─────────────────────────────
+# llm:
+#   provider: "openrouter"
+#   model: "meta-llama/llama-3.1-8b-instruct:free"
+#   base_url: "https://openrouter.ai/api/v1"
+
+# ═══════════════════════════════════════════════════════
+#  TTS
+# ═══════════════════════════════════════════════════════
+# NOTE: ElevenLabs free tier cannot use preset/library voices (Rachel etc.)
+# via API — you'll get a 402 error. Options:
+#   1. Use pyttsx3 (offline, free, always works) ← DEFAULT
+#   2. Upgrade ElevenLabs plan
+#   3. Use your own cloned voice (set elevenlabs_voice_id to your voice ID)
+tts:
+  provider: "pyttsx3"              # pyttsx3 = offline/free; elevenlabs = paid
+  elevenlabs_voice_id: "rachel"    # only used when provider = elevenlabs
+  elevenlabs_model: "eleven_turbo_v2_5"
+  coqui_model: "tts_models/en/ljspeech/tacotron2-DDC"
+
+# ── ElevenLabs (paid tier or own cloned voice) ────────
+# tts:
+#   provider: "elevenlabs"
+#   elevenlabs_voice_id: "rachel"   # requires paid plan for preset voices
+#   elevenlabs_model: "eleven_turbo_v2_5"
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  record_seconds: 10
+
+browser:
+  executable_path: null
+  headless: false
+
+email:
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  imap_host: "imap.gmail.com"
+  imap_port: 993
+
+logging:
+  level: "INFO"
+  file: "logs/friday.log"
+  max_bytes: 10485760
+  backup_count: 3
+
+dashboard:
+  enabled: true
+  host: "0.0.0.0"
+  port: 8080
+
+# ── v8: Persistent Memory (SQLite) ───────────────────────────────────────────
+memory:
+  enabled: true
+  db_path: "friday_memory.db"       # relative to project root
+  # Nightly summariser compacts entries older than 30 days at 03:00 AM
+  summariser_enabled: true
+  # Inject up to N memory entries into every LLM call
+  max_context_entries: 10
+
+# ── v8: Cron / Background Agents (OpenClaw-style heartbeats) ─────────────────
+cron:
+  enabled: true
+  heartbeat_minutes: 5
+  morning_briefing_time: "08:00"
+  battery_warn_percent: 20
+  battery_check_interval_mins: 5
+  jobs:
+    # Add custom recurring jobs here:
+    # - name: news_digest
+    #   schedule: "12:00"
+    #   action: get_news
+    #   params: {}
+    #   speak: true
+
+# ── v8: Skills Engine (OpenClaw SKILL.md system) ──────────────────────────────
+skills:
+  enabled: true
+  # Friday can write new skills mid-conversation (self-improving)
+  allow_self_write: true
+  # Directory where SKILL.md files live (relative to project root)
+  skills_dir: "friday_skills"
+  # Watch for changes every N seconds and hot-reload
+  watch_interval_seconds: 5
+
+# ── v8: Dual Interface ────────────────────────────────────────────────────────
+interface:
+  default: "both"           # voice | text | both
+  # Hotkey to toggle between voice and text chat
+  toggle_hotkey: "ctrl+shift+f"
+  # In text mode: also speak replies via TTS?
+  text_mode_also_speaks: false
+
+weather:
+  default_city: ""
+
+proactive:
+  enabled: true
+  morning_briefing_time: "08:00"
+  battery_warn_percent: 20
+  battery_check_interval_mins: 5
+
+# ── Channel Gateway (OpenClaw-style chat integration) ─────────────────────────
+channels:
+  # Primary interface — chat apps. Voice is secondary (switch via button).
+  # Set default_mode: "voice" to flip the priority.
+  default_mode: "both"          # chat | voice | both
+
+  # List which channels to activate (add token/keys to .env for each)
+  enabled:
+    - telegram
+    # - discord
+    # - whatsapp
+
+  telegram:
+    # Get bot token from @BotFather on Telegram
+    # Add to .env: TELEGRAM_BOT_TOKEN=your_token_here
+    # Optional: restrict to specific user IDs
+    # Add to .env: TELEGRAM_ALLOWED_USERS=123456789,987654321
+    info: "Get token from @BotFather → .env TELEGRAM_BOT_TOKEN"
+
+  discord:
+    # Get bot token from discord.com/developers
+    # Add to .env: DISCORD_BOT_TOKEN=your_token_here
+    # Optional: DISCORD_ALLOWED_CHANNEL_IDS=channel_id1,channel_id2
+    # Optional: DISCORD_COMMAND_PREFIX=friday  (Friday responds to "friday <message>")
+    info: "Get token from discord.com/developers → .env DISCORD_BOT_TOKEN"
+
+  whatsapp:
+    # Uses Twilio WhatsApp Sandbox (free tier available)
+    # Add to .env: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_WHATSAPP_FROM
+    # Expose port 5005 via ngrok: ngrok http 5005
+    info: "Twilio WhatsApp sandbox → .env TWILIO_ACCOUNT_SID + TWILIO_AUTH_TOKEN"
+
+# ── Layer 3: Conversational Redesign ─────────────────────────────────────────
+
+voice:
+  # Active voice profile: priya (Indian female) | arjun (Indian male)
+  profile: "priya"
+  # Greeting style: minimal (one word) | standard ("Yes?") | silent
+  greeting_style: "minimal"
+
+session:
+  idle_timeout: 18        # seconds of silence → session context resets
+  soft_prompt_at: 22      # seconds → "Still there?"
+  max_duration: 600       # hard cap per session (10 min)
+  always_on: true
+  greeting: "Systems online."
+  micro_ack: "Working on it."
+
+ack:
+  enabled: true           # instant acknowledgements before LLM call
+
+interrupt:
+  enabled: true           # detect user speech during TTS playback
+  energy_threshold: 0.015 # float32 RMS — increase if false positives
+  confirm_chunks: 3       # consecutive chunks above threshold = real speech

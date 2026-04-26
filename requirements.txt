@@ -1,0 +1,55 @@
+# ── Core ─────────────────────────────────────────────────────────────────────
+openai>=1.12.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+requests>=2.31.0
+
+# ── STT ──────────────────────────────────────────────────────────────────────
+openai-whisper>=20231117
+faster-whisper>=0.10.0
+sounddevice>=0.4.6
+numpy>=1.24.0
+
+# ── Wake word ─────────────────────────────────────────────────────────────────
+openwakeword>=0.6.0
+
+# ── TTS ──────────────────────────────────────────────────────────────────────
+elevenlabs>=1.0.0
+pyttsx3>=2.90
+pydub>=0.25.1          # MP3 playback for ElevenLabs audio (requires ffmpeg)
+
+# ── System / Actions ─────────────────────────────────────────────────────────
+psutil>=5.9.0
+pyperclip>=1.8.2
+pillow>=10.0.0
+pytesseract>=0.3.10
+pyautogui>=0.9.54
+selenium>=4.15.0
+
+# ── Web / Dashboard ───────────────────────────────────────────────────────────
+fastapi>=0.104.0
+uvicorn>=0.24.0
+websockets>=12.0
+httpx>=0.25.0
+beautifulsoup4>=4.12.0
+
+# ── Email ─────────────────────────────────────────────────────────────────────
+secure-smtplib>=0.1.1
+
+# ── Spotify ───────────────────────────────────────────────────────────────────
+spotipy>=2.23.0
+
+# ── GUI ───────────────────────────────────────────────────────────────────────
+# tkinter ships with Python — no pip install needed
+
+# ── v8: Persistent Memory ─────────────────────────────────────────────────────
+# sqlite3 ships with Python — no pip install needed
+
+# ── v8: MCP Server ────────────────────────────────────────────────────────────
+mcp>=1.0.0
+
+# ── Channel Gateway ───────────────────────────────────────────────────────────
+python-telegram-bot>=20.0        # Telegram channel
+discord.py>=2.3.0                # Discord channel
+flask>=3.0.0                     # WhatsApp webhook server
+twilio>=8.0.0                    # WhatsApp via Twilio
